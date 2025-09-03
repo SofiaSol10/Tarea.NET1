@@ -1,0 +1,164 @@
+﻿@{
+}
+<a href="@Url.Action("Index", "Home")" class="btn-volver">← Volver al Inicio</a>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supermercado</title>
+</head>
+<div class="grid-tablas">
+        <div>
+            <h3>Precios por Litro</h3>
+            <table border="1" style="border-collapse: collapse; width: 50%; text-align: center;">
+                <thead>
+                    <tr style="background-color: lightblue;">
+                        <th>Código</th>
+                        <th>Precio por litro</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Primor</td>
+                        <td>S/. 5.99</td>
+                    </tr>
+                    <tr>
+                        <td>Girasol</td>
+                        <td>S/. 5.50</td>
+                    </tr>
+                    <tr>
+                        <td>Cil</td>
+                        <td>S/. 4.50</td>
+                    </tr>
+                    <tr>
+                        <td>Cocinero</td>
+                        <td>S/. 4.70</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div>
+            <h3>Tabla de Descuentos</h3>
+            <table border="1" style="border-collapse: collapse; width: 50%; text-align: center;">
+                <thead>
+                    <tr style="background-color: lightblue;">
+                        <th>Cantidad de litros</th>
+                        <th>Descuento</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>≥ 10</td>
+                        <td>12.5%</td>
+                    </tr>
+                    <tr>
+                        <td>≥ 7 y < 10</td>
+                        <td>10.0%</td>
+                    </tr>
+                    <tr>
+                        <td>≥ 4 y < 7</td>
+                        <td>7.5%</td>
+                    </tr>
+                    <tr>
+                        <td>< 4</td>
+                        <td>5.0%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+      <div class="calculadora">
+        <h3>Calculadora de Compra</h3>
+        
+        <div class="form-group">
+            <label for="tipoAceite">Seleccione el tipo de aceite:</label>
+            <select id="tipoAceite">
+                <option value="">-- Seleccione producto --</option>
+                <option value="5.99">Primor - S/. 5.99</option>
+                <option value="5.50">Girasol - S/. 5.50</option>
+                <option value="4.50">Oil - S/. 4.50</option>
+                <option value="4.70">Cocinero - S/. 4.70</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="cantidadLitros">Cantidad de litros:</label>
+            <input type="number" id="cantidadLitros" min="1" step="1" placeholder="Ingrese la cantidad">
+        </div>
+
+        <button class="btn-calcular" onclick="calcularCompra()">Calcular Compra</button>
+
+        <div id="resultado" class="resultado">
+            <h4>Resultado del Cálculo:</h4>
+            <p><strong>Tipo de aceite:</strong> <span id="aceiteSeleccionado"></span></p>
+            <p><strong>Cantidad:</strong> <span id="cantidadMostrar"></span> litros</p>
+            <p><strong>Precio unitario:</strong> S/. <span id="precioUnitario"></span></p>
+            <p><strong>Importe de la compra:</strong> S/. <span id="importeCompra"></span></p>
+            <p><strong>Descuento aplicado:</strong> <span id="porcentajeDescuento"></span>%</p>
+            <p><strong>Importe del descuento:</strong> S/. <span id="importeDescuento"></span></p>
+            <hr>
+            <p><strong style="font-size: 1.2em; color: #28a745;">TOTAL A PAGAR: S/. <span id="totalPagar"></span></strong></p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function calcularCompra() {
+        // Obtener valores del formulario
+        const precioUnitario = parseFloat(document.getElementById('tipoAceite').value);
+        const cantidadLitros = parseFloat(document.getElementById('cantidadLitros').value);
+        
+        // Validar que se hayan ingresado los datos
+        if (!precioUnitario || !cantidadLitros || cantidadLitros <= 0) {
+            alert('Por favor, seleccione un tipo de aceite e ingrese una cantidad válida.');
+            return;
+        }
+
+        // Obtener el nombre del aceite seleccionado
+        const selectAceite = document.getElementById('tipoAceite');
+        const nombreAceite = selectAceite.options[selectAceite.selectedIndex].text.split(' - ')[0];
+
+        // Calcular el importe de la compra
+        const importeCompra = precioUnitario * cantidadLitros;
+
+        // Determinar el porcentaje de descuento según la cantidad
+        let porcentajeDescuento;
+        if (cantidadLitros >= 10) {
+            porcentajeDescuento = 12.5;
+        } else if (cantidadLitros >= 7) {
+            porcentajeDescuento = 10.0;
+        } else if (cantidadLitros >= 4) {
+            porcentajeDescuento = 7.5;
+        } else {
+            porcentajeDescuento = 5.0;
+        }
+
+        // Calcular el importe del descuento
+        const importeDescuento = (importeCompra * porcentajeDescuento) / 100;
+
+        // Calcular el total a pagar
+        const totalPagar = importeCompra - importeDescuento;
+
+        // Mostrar los resultados
+        document.getElementById('aceiteSeleccionado').textContent = nombreAceite;
+        document.getElementById('cantidadMostrar').textContent = cantidadLitros.toFixed(1);
+        document.getElementById('precioUnitario').textContent = precioUnitario.toFixed(2);
+        document.getElementById('importeCompra').textContent = importeCompra.toFixed(2);
+        document.getElementById('porcentajeDescuento').textContent = porcentajeDescuento;
+        document.getElementById('importeDescuento').textContent = importeDescuento.toFixed(2);
+        document.getElementById('totalPagar').textContent = totalPagar.toFixed(2);
+
+        // Mostrar el div de resultado
+        document.getElementById('resultado').style.display = 'block';
+    }
+
+    // Función para limpiar el resultado cuando cambie la selección
+    document.getElementById('tipoAceite').addEventListener('change', function() {
+        document.getElementById('resultado').style.display = 'none';
+    });
+    
+    document.getElementById('cantidadLitros').addEventListener('input', function() {
+        document.getElementById('resultado').style.display = 'none';
+    });
+</script>
